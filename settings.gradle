@@ -1,2 +1,1 @@
 rootProject.name = 'golden_ticket'
-include 'golden_ticket', 'golden_ticket_moreplayers'
