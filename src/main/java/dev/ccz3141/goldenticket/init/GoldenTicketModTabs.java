@@ -23,8 +23,12 @@ public class GoldenTicketModTabs {
 					.title(Component.translatable("item_group." + GoldenTicketMod.MODID + ".golden_ticket_tab"))
 					.icon(() -> new ItemStack(GoldenTicketModItems.GOLDENTICKET.get()))
 					.displayItems((parameters, output) -> {
-						output.accept(GoldenTicketModItems.PACKET_CHOCOLATE_BAR.get());
-						output.accept(GoldenTicketModItems.PACKET_CHOCOLATEBARINCLUDE.get());
+            
+            output.accept(new ItemStack(GoldenTicketModItems.PACKET_CHOCOLATE_BAR.get()));
+            ItemStack goldenChoco = new ItemStack(GoldenTicketModItems.PACKET_CHOCOLATE_BAR.get());
+            goldenChoco.getOrCreateTag().putBoolean(PacketChocolateBarItem.TAG_GOLDEN, true);
+            output.accept(goldenChoco);
+            
 						output.accept(GoldenTicketModItems.GOLDENTICKET.get());
 						output.accept(GoldenTicketModItems.EVERLASTING_GOBSTOPPER.get());
 						output.accept(GoldenTicketModItems.PDY_SPAWN_EGG.get());
@@ -53,8 +57,11 @@ public class GoldenTicketModTabs {
 			tabData.accept(GoldenTicketModItems.GOLDENTICKET.get());
 			tabData.accept(GoldenTicketModItems.DICK.get());
 		} else if (tabData.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
-			tabData.accept(GoldenTicketModItems.PACKET_CHOCOLATEBARINCLUDE.get());
-			tabData.accept(GoldenTicketModItems.PACKET_CHOCOLATE_BAR.get());
+      tabData.accept(new ItemStack(GoldenTicketModItems.PACKET_CHOCOLATE_BAR.get()));
+      ItemStack goldenChoco = new ItemStack(GoldenTicketModItems.PACKET_CHOCOLATE_BAR.get());
+      goldenChoco.getOrCreateTag().putBoolean(PacketChocolateBarItem.TAG_GOLDEN, true);
+      tabData.accept(goldenChoco);
+			
 			tabData.accept(GoldenTicketModItems.EVERLASTING_GOBSTOPPER.get());
 		}
 	}
