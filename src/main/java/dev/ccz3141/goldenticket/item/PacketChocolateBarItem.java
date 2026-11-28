@@ -3,7 +3,6 @@ package dev.ccz3141.goldenticket.item;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import dev.ccz3141.goldenticket.init.GoldenTicketModItems;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -22,7 +21,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class PacketChocolateBarItem extends Item {
 
-    // NBT标记巧克力金券😋
     public static final String TAG_GOLDEN = "HasGoldenTicket";
 
     public PacketChocolateBarItem() {
@@ -57,11 +55,15 @@ public class PacketChocolateBarItem extends Item {
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity) {
         boolean hasGolden = stack.hasTag() && stack.getTag().getBoolean(TAG_GOLDEN);
-        boolean isLastBite = stack.getDamageValue() == stack.getMaxDamage() - 1;
-
-        ItemStack result = super.finishUsingItem(stack, level, entity);
+        boolean isLastBite = stack.getDamageValue() >= stack.getMaxDamage() - 1;
 
         if (!level.isClientSide() && entity instanceof Player player) {
+            player.getFoodData().eat(40, 1f);
+
+            if (!player.getAbilities().instabuild) {
+                stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
+            }
+
             player.giveExperienceLevels(1);
             if (player.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
                 player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
@@ -71,11 +73,10 @@ public class PacketChocolateBarItem extends Item {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 3600, 1));
 
             if (isLastBite && hasGolden) {
-                ItemStack ticket = new ItemStack(GoldenTicketModItems.GOLDENTICKET.get());
-                ItemHandlerHelper.giveItemToPlayer(player, ticket);
+                ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(GoldenTicketModItems.GOLDENTICKET.get()));
             }
         }
-        return result;
+        return stack;
     }
 
     @Override
