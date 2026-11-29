@@ -1,4 +1,3 @@
-
 package dev.ccz3141.goldenticket.entity;
 
 import net.minecraft.core.BlockPos;
@@ -72,8 +71,7 @@ public class PdyEntity extends Animal {
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(8, new OpenDoorGoal(this, true));
 		this.goalSelector.addGoal(9, new TemptGoal(this, 1, Ingredient.of(GoldenTicketModItems.PACKET_CHOCOLATE_BAR.get()), false));
-		this.goalSelector.addGoal(10, new TemptGoal(this, 1, Ingredient.of(GoldenTicketModItems.PACKET_CHOCOLATEBARINCLUDE.get()), false));
-		this.targetSelector.addGoal(11, new HurtByTargetGoal(this));
+		this.targetSelector.addGoal(10, new HurtByTargetGoal(this));
 	}
 
 	@Override

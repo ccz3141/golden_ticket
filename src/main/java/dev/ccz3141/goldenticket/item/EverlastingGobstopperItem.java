@@ -1,4 +1,3 @@
-
 package dev.ccz3141.goldenticket.item;
 
 import net.minecraft.network.chat.Component;
@@ -12,7 +11,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.pdy.goldenticket.init.GoldenTicketModItems;
+import dev.ccz3141.goldenticket.init.GoldenTicketModItems;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;

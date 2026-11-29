@@ -35,8 +35,6 @@ public class GoldenTicketMod {
 	public static final String MODID = "golden_ticket";
 
 	public GoldenTicketMod() {
-		// Start of user code block mod constructor
-		// End of user code block mod constructor
 		MinecraftForge.EVENT_BUS.register(this);
 		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 		GoldenTicketModSounds.REGISTRY.register(bus);
