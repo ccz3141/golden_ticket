@@ -1,13 +1,12 @@
 package dev.ccz3141.goldenticket.item;
 
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
 import dev.ccz3141.goldenticket.init.GoldenTicketModItems;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -15,8 +14,9 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 
 public class PacketChocolateBarItem extends Item {
@@ -30,8 +30,8 @@ public class PacketChocolateBarItem extends Item {
                 .rarity(Rarity.RARE)
                 .food(new FoodProperties.Builder()
                         .nutrition(40)
-                        .saturationMod(1f)
-                        .alwaysEat()
+                        .saturationModifier(1f)
+                        .alwaysEdible()
                         .build()));
     }
 
@@ -41,27 +41,30 @@ public class PacketChocolateBarItem extends Item {
     }
 
     @Override
-    public @NotNull Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(@NotNull EquipmentSlot equipmentSlot) {
-        if (equipmentSlot == EquipmentSlot.MAINHAND) {
-            ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-            builder.putAll(super.getDefaultAttributeModifiers(equipmentSlot));
-            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Item modifier", 3d, AttributeModifier.Operation.ADDITION));
-            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Item modifier", -2.4, AttributeModifier.Operation.ADDITION));
-            return builder.build();
-        }
-        return super.getDefaultAttributeModifiers(equipmentSlot);
+    public @NotNull ItemAttributeModifiers getDefaultAttributeModifiers() {
+        return ItemAttributeModifiers.builder()
+                .add(Attributes.ATTACK_DAMAGE,
+                        new AttributeModifier(ResourceLocation.fromNamespaceAndPath("golden_ticket", "packet_chocolate_damage"),
+                                3d, AttributeModifier.Operation.ADD_VALUE),
+                        EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED,
+                        new AttributeModifier(ResourceLocation.fromNamespaceAndPath("golden_ticket", "packet_chocolate_speed"),
+                                -2.4, AttributeModifier.Operation.ADD_VALUE),
+                        EquipmentSlotGroup.MAINHAND)
+                .build();
     }
 
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity) {
-        boolean hasGolden = stack.hasTag() && stack.getTag().getBoolean(TAG_GOLDEN);
+        CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+        boolean hasGolden = customData.copyTag().getBoolean(TAG_GOLDEN);
         boolean isLastBite = stack.getDamageValue() >= stack.getMaxDamage() - 1;
 
         if (!level.isClientSide() && entity instanceof Player player) {
             player.getFoodData().eat(40, 1f);
 
             if (!player.getAbilities().instabuild) {
-                stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
+                stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             }
 
             player.giveExperienceLevels(1);
@@ -73,7 +76,9 @@ public class PacketChocolateBarItem extends Item {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 3600, 1));
 
             if (isLastBite && hasGolden) {
-                ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(GoldenTicketModItems.GOLDENTICKET.get()));
+                if (!player.getInventory().add(new ItemStack(GoldenTicketModItems.GOLDENTICKET.get()))) {
+                    player.drop(new ItemStack(GoldenTicketModItems.GOLDENTICKET.get()), false);
+                }
             }
         }
         return stack;
@@ -81,7 +86,7 @@ public class PacketChocolateBarItem extends Item {
 
     @Override
     public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
-        stack.hurtAndBreak(1, attacker, i -> i.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
         return true;
     }
 }

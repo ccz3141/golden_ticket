@@ -1,0 +1,256 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "golden_ticket:unmelting_sugar_core"
+  },
+  "loops": 10,
+  "results": [
+    {
+      "chance": 5.0,
+      "id": "golden_ticket:everlasting_gobstopper"
+    },
+    {
+      "chance": 50.0,
+      "id": "golden_ticket:unmelting_sugar_core"
+    },
+    {
+      "chance": 50.0,
+      "id": "minecraft:sugar"
+    },
+    {
+      "chance": 10.0,
+      "id": "minecraft:blue_ice"
+    },
+    {
+      "chance": 10.0,
+      "id": "minecraft:packed_ice"
+    },
+    {
+      "chance": 10.0,
+      "id": "minecraft:ice"
+    },
+    {
+      "chance": 10.0,
+      "id": "golden_ticket:sugar_slice"
+    },
+    {
+      "chance": 10.0,
+      "id": "golden_ticket:sugar_core"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "amount": 250, "fluidTag": "c:honey" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "create:bar_of_chocolate" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:sugar" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "golden_ticket:edible_binder" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "golden_ticket:sugar_slice" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:sugar" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:glistering_melon_slice" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "amount": 100, "fluidTag": "c:honey" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "golden_ticket:sugar_slice" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "golden_ticket:edible_binder" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "golden_ticket:sugar_slice" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:blue_ice" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "create_confectionery:bar_of_caramel" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "amount": 250, "fluidTag": "c:chocolate" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "create_confectionery:honey_candy" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:blue_ice" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:sugar" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:honey_block" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:nether_star" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:blue_ice" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        { "item": "golden_ticket:incomplete_everlasting_gobstopper" },
+        { "item": "minecraft:experience_bottle" }
+      ],
+      "results": [
+        { "id": "golden_ticket:incomplete_everlasting_gobstopper" }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "golden_ticket:incomplete_everlasting_gobstopper"
+  }
+}

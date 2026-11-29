@@ -1,100 +1,92 @@
-buildscript {
-    repositories {
-        maven { url = 'https://maven.minecraftforge.net' }
-        mavenCentral()
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+group = 'dev.ccz3141.goldenticket'
+base { archivesName = 'golden_ticket' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+    parchment {
+        minecraftVersion = '1.21.1'
+        mappingsVersion = '2024.11.17'
     }
-    dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.47'
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        golden_ticket { sourceSet sourceSets.main }
     }
 }
 
-apply plugin: 'java'
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'org.spongepowered.mixin'
-apply plugin: 'eclipse'
-apply plugin: 'idea'
-
-group = 'dev.ccz3141.goldenticket'
-version = mod_version
-archivesBaseName = 'goldenticket'
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
 repositories {
     maven { url = "https://maven.createmod.net" }
-    maven { url = "https://maven.ithundxr.dev/mirror" }
-    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" }
-    maven { url = "https://cursemaven.com" }
+    maven { url = "https://maven.ithundxr.dev/snapshots" }
     maven { url = "https://maven.blamejared.com/" }
     maven { url = "https://modmaven.dev" }
-    // create-delicious-teas一直拉取失败，暂时用本地库...
-    flatDir {
-        dirs 'libs'
+    maven { 
+      url = "https://cursemaven.com" 
+      content { includeGroup "curse.maven" }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter { includeGroup "maven.modrinth" }
     }
     mavenCentral()
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
-
-minecraft {
-    mappings channel: 'official', version: '1.20.1'
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
-    copyIdeResources = true
-
-    runs {
-        client {
-            property("mixin.env.remapRefMap", "true")
-            property("mixin.env.refMapRemappingFile", "${projectDir}/build/createSrgToMcp/output.srg")
-        }
-        server { }
-        configureEach {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            mods {
-                golden_ticket {
-                    source sourceSets.main
-                }
-            }
-        }
+configurations {
+    localRuntime {
+        canBeConsumed = false
+        canBeResolved = false
     }
+    runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
-    implementation 'org.apache.logging.log4j:log4j-core:2.20.0'
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
-    implementation fg.deobf("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
-    implementation(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"))
-    compileOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"))
-    runtimeOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}"))
-    implementation(fg.deobf("com.tterrag.registrate:Registrate:${registrate_version}"))
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
-    implementation("io.github.llamalad7:mixinextras-forge:0.4.1")
+    implementation "curse.maven:create-recipe-hooks-1600644:8664243"
+    implementation "curse.maven:create-confectionery-531834:6411572"
+    implementation "curse.maven:create-delicious-teas-1328556:6952670"
+    implementation "curse.maven:create-food-959439:8177587"
+    implementation "curse.maven:garnished-923277:7453356"
+    implementation "curse.maven:farmers-delight-398521:8083481"
 
-    implementation(fg.deobf("curse.maven:farmers-delight-398521:7801523"))
-    implementation(fg.deobf("curse.maven:create-confectionery-531834:4835793"))
-    implementation(fg.deobf("libs:createteas:1.0"))
-    implementation(fg.deobf("curse.maven:garnished-923277:7557977"))
-    implementation(fg.deobf("curse.maven:create-food-959439:7352721"))
-    implementation(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}"))
-    implementation(fg.deobf("curse.maven:appleskin-248787:4770828"))
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
+    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+
+    localRuntime "maven.modrinth:appleskin:3.0.8+mc1.21-neoforge"
 }
 
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [
-        minecraft_version: minecraft_version,
-        forge_version    : forge_version,
-        mod_version      : mod_version,
-        mod_id           : 'golden_ticket'
+        minecraft_version      : minecraft_version,
+        minecraft_version_range: minecraft_version_range,
+        neo_version            : neo_version,
+        neo_version_range      : neo_version_range,
+        loader_version_range   : loader_version_range,
+        mod_id                 : mod_id,
+        mod_name               : mod_name,
+        mod_license            : mod_license,
+        mod_version            : mod_version
     ]
     inputs.properties replaceProperties
-    filesMatching(['META-INF/mods.toml']) {
+    filesMatching(['META-INF/neoforge.mods.toml']) {
         expand replaceProperties
     }
 }

@@ -1,68 +1,74 @@
 package dev.ccz3141.goldenticket.init;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import dev.ccz3141.goldenticket.entity.PdyEntity;
 import dev.ccz3141.goldenticket.entity.Computer1101Entity;
 import dev.ccz3141.goldenticket.GoldenTicketMod;
 import dev.ccz3141.goldenticket.entity.PmtxEntity;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD, modid = GoldenTicketMod.MODID)
 public class GoldenTicketModEntities {
-	public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, GoldenTicketMod.MODID);
-	public static final RegistryObject<EntityType<PdyEntity>> PDY = register("pdy",
-			EntityType.Builder.<PdyEntity>of(PdyEntity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(PdyEntity::new).fireImmune().sized(0.6f, 1.8f));
-	public static final RegistryObject<EntityType<PmtxEntity>> PMTX = register("pmtx",
-			EntityType.Builder.<PmtxEntity>of(PmtxEntity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(PmtxEntity::new).fireImmune().sized(0.6f, 1.8f));
-	public static final RegistryObject<EntityType<Computer1101Entity>> COMPUTER_1101 = register("computer_1101", EntityType.Builder.<Computer1101Entity>of(Computer1101Entity::new, MobCategory.AMBIENT).setShouldReceiveVelocityUpdates(true)
-			.setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(Computer1101Entity::new).fireImmune().sized(0.6f, 1.8f));
 
-	private static <T extends Entity> RegistryObject<EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {
-		return REGISTRY.register(registryname, () -> entityTypeBuilder.build(registryname));
-	}
+    public static final DeferredRegister<EntityType<?>> REGISTRY =
+            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, GoldenTicketMod.MODID);
 
-	@SubscribeEvent
-	public static void registerAttributes(EntityAttributeCreationEvent event) {
-		event.put(PDY.get(), PdyEntity.createAttributes().build());
-		event.put(PMTX.get(), PmtxEntity.createAttributes().build());
-		event.put(COMPUTER_1101.get(), Computer1101Entity.createAttributes().build());
-	}
+    public static final DeferredHolder<EntityType<?>, EntityType<PdyEntity>> PDY = register("pdy",
+            EntityType.Builder.<PdyEntity>of(PdyEntity::new, MobCategory.AMBIENT)
+                    .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+                    .fireImmune().sized(0.6f, 1.8f));
 
-	@SubscribeEvent
-	public static void onRegisterSpawnPlacements(SpawnPlacementRegisterEvent event) {
-		event.register(
-				COMPUTER_1101.get(),
-				SpawnPlacements.Type.ON_GROUND,
-				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				Computer1101Entity::canSpawn,
-				SpawnPlacementRegisterEvent.Operation.AND
-		);
+    public static final DeferredHolder<EntityType<?>, EntityType<PmtxEntity>> PMTX = register("pmtx",
+            EntityType.Builder.<PmtxEntity>of(PmtxEntity::new, MobCategory.AMBIENT)
+                    .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+                    .fireImmune().sized(0.6f, 1.8f));
 
-		event.register(
-				PDY.get(),
-				SpawnPlacements.Type.ON_GROUND,
-				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				PdyEntity::canSpawn,
-				SpawnPlacementRegisterEvent.Operation.AND
-		);
+    public static final DeferredHolder<EntityType<?>, EntityType<Computer1101Entity>> COMPUTER_1101 = register("computer_1101",
+            EntityType.Builder.<Computer1101Entity>of(Computer1101Entity::new, MobCategory.AMBIENT)
+                    .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
+                    .fireImmune().sized(0.6f, 1.8f));
 
-		event.register(
-				PMTX.get(),
-				SpawnPlacements.Type.IN_WATER,
-				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				PmtxEntity::canSpawn,
-				SpawnPlacementRegisterEvent.Operation.AND
-		);
-	}
+    private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(
+            String name, EntityType.Builder<T> builder) {
+        return REGISTRY.register(name, () -> builder.build(
+                ResourceKey.create(Registries.ENTITY_TYPE,
+                        ResourceLocation.fromNamespaceAndPath(GoldenTicketMod.MODID, name))));
+    }
+
+    @SubscribeEvent
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(PDY.get(), PdyEntity.createAttributes().build());
+        event.put(PMTX.get(), PmtxEntity.createAttributes().build());
+        event.put(COMPUTER_1101.get(), Computer1101Entity.createAttributes().build());
+    }
+
+    @SubscribeEvent
+    public static void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+        event.register(COMPUTER_1101.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Computer1101Entity::canSpawn, RegisterSpawnPlacementsEvent.Operation.AND);
+
+        event.register(PDY.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                PdyEntity::canSpawn, RegisterSpawnPlacementsEvent.Operation.AND);
+
+        event.register(PMTX.get(), SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                PmtxEntity::canSpawn, RegisterSpawnPlacementsEvent.Operation.AND);
+    }
 }

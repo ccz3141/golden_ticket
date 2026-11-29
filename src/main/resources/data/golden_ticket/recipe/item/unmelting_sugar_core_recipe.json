@@ -1,0 +1,278 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "golden_ticket:sugar_core"
+  },
+  "loops": 10,
+  "results": [
+    {
+      "chance": 100.0,
+      "id": "golden_ticket:unmelting_sugar_core"
+    },
+    {
+      "chance": 50.0,
+      "id": "minecraft:sugar"
+    },
+    {
+      "chance": 10.0,
+      "id": "minecraft:blue_ice"
+    },
+    {
+      "chance": 10.0,
+      "id": "minecraft:packed_ice"
+    },
+    {
+      "chance": 10.0,
+      "id": "minecraft:ice"
+    },
+    {
+      "chance": 10.0,
+      "id": "golden_ticket:sugar_slice"
+    },
+    {
+      "chance": 10.0,
+      "id": "golden_ticket:sugar_core"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "amount": 250,
+          "fluidTag": "c:honey"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "minecraft:sugar"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "golden_ticket:edible_binder"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "golden_ticket:sugar_slice"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "minecraft:sugar"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "amount": 100,
+          "fluidTag": "c:honey"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "golden_ticket:sugar_slice"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "golden_ticket:edible_binder"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "golden_ticket:sugar_slice"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "minecraft:blue_ice"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "golden_ticket:sugar_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "minecraft:sugar"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "golden_ticket:incomplete_unmelting_sugar_core"
+        },
+        {
+          "item": "minecraft:blue_ice"
+        }
+      ],
+      "results": [
+        {
+          "id": "golden_ticket:incomplete_unmelting_sugar_core"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "golden_ticket:incomplete_unmelting_sugar_core"
+  }
+}

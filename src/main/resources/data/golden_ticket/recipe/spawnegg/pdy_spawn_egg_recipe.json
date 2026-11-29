@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "create:experience_nugget"
+    },
+    "b": {
+      "item": "golden_ticket:packet_chocolate_bar"
+    }
+  },
+  "result": {
+    "id": "golden_ticket:pdy_spawn_egg",
+    "count": 1
+  }
+}

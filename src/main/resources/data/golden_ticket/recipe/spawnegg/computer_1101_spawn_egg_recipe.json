@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "create:experience_nugget"
+    },
+    "b": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "golden_ticket:computer_1101_spawn_egg",
+    "count": 1
+  }
+}

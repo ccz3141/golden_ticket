@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "golden_ticket:pdy_chocolate1"
+  },
+  "description": {
+    "translate": "item.golden_ticket.dick.desc"
+  },
+  "length_in_seconds": 230.0,
+  "comparator_output": 15
+}
