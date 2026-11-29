@@ -2,21 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "abc",
-    "bdb",
-    "cba"
+    "aaa",
+    "aba",
+    "aaa"
   ],
   "key": {
     "a": {
-      "item": "minecraft:redstone_block"
+      "item": "create:experience_nugget"
     },
     "b": {
-      "item": "create:experience_block"
-    },
-    "c": {
-      "item": "minecraft:slime_block"
-    },
-    "d": {
       "item": "create:precision_mechanism"
     }
   },
